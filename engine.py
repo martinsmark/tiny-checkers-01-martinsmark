@@ -77,7 +77,8 @@ def choose(position, legal):
         center = abs(x - 3.5) + abs(y - 3.5)
         promotion = 1 if piece.isupper() else 0
         safety = 0 if (x == 0 or x == 7) else 1
-        return (-jumps, not crowns, center, -promotion, safety, piece.isupper())
+        back_rank = 1 if y == 0 or y == 7 else 0
+        return (-jumps, not crowns, center, -promotion, safety, back_rank, piece.isupper())
 
     return min(legal, key=rank)
 
