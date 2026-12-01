@@ -63,7 +63,7 @@ def squares(move):
 
 
 def choose(position, legal):
-    """The legal move that takes the most, with the fixed tie-break."""
+    """Capture-first choice with a deterministic central-square bonus."""
     board = board_of(position)
 
     def rank(move):
@@ -72,7 +72,12 @@ def choose(position, legal):
         jumps = len(path) - 1 if abs(int(path[1][1]) - int(path[0][1])) == 2 else 0
         far = "8" if piece == "b" else "1" if piece == "w" else None
         crowns = far is not None and path[-1][1] == far
-        return (-jumps, not crowns, piece.isupper())
+        x = ord(path[-1][0]) - ord("a")
+        y = int(path[-1][1]) - 1
+        center = abs(x - 3.5) + abs(y - 3.5)
+        promotion = 1 if piece.isupper() else 0
+        safety = 0 if (x == 0 or x == 7) else 1
+        return (-jumps, not crowns, center, -promotion, safety, piece.isupper())
 
     return min(legal, key=rank)
 
