@@ -83,6 +83,23 @@ def choose(position, legal):
     return min(legal, key=rank)
 
 
+def edge_pressure(board, piece):
+    """Prefer pieces that guard the edge and leave no exposed gaps."""
+    rank = 0
+    for square, letter in board.items():
+        if letter.lower() != piece:
+            continue
+        x = ord(square[0]) - ord("a")
+        y = int(square[1]) - 1
+        if x == 0 or x == 7:
+            rank += 2
+        if y == 0 or y == 7:
+            rank += 1
+        if 2 <= x <= 5 and 2 <= y <= 5:
+            rank += 2
+    return rank
+
+
 while True:
     g = post("/game", {})
     if g["status"] == "done":
